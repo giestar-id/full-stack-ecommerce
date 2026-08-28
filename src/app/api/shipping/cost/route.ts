@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { createClient } from "@/lib/supabase/server";
+import { createServiceClient } from "@/lib/supabase/server";
 
 const RAJAONGKIR_API_KEY = process.env.RAJAONGKIR_API_KEY!;
 const BASE_URL = "https://api.rajaongkir.com/starter";
@@ -17,7 +17,7 @@ export async function POST(request: Request) {
     // Try to get origin from settings if available, else use default
     let origin = DEFAULT_ORIGIN;
     try {
-      const supabase = await createClient();
+      const supabase = await createServiceClient();
       const { data: setting } = await supabase
         .from("settings")
         .select("value")
